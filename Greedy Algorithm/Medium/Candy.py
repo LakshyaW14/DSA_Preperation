@@ -1,0 +1,2 @@
+def Candy():
+    pass
