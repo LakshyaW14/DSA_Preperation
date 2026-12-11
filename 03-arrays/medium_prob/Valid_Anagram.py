@@ -39,6 +39,62 @@ def Valid_Anagram_Better(s:str, t:str) -> bool:
 
     return sorted(s) == sorted(t)
 
+# TC O(nlogn) dominated by sorting 
+# SC O(1) or O(n) depends on sorting algorithm where it is in place or creates new char array
+# 
+# -------------------------------------------------------------------------
+
+# Optimal Approach ( hashing )
+
+# when charset is fixed a -z
+def isAnagram_optimal1(s:str, t:str)-> bool:
+    if len(s) != len(t):
+        return False
+
+    count = [0] * 26
+
+    # Loop through any string 
+    for i in range (len(s)):
+        count[ord(s[i]) - ord('a')] += 1    # Increment 
+        count[ ord(t[i]) - ord('a')] -= 1   # Decrement 
+
+    for val in count :
+        if val != 0:
+            return False
+    return True
+
+
+# TC O(n) 
+# Sc O(1) fixed array 
+
+
+# When charset is unicode or any char 
+
+def isAnagram_optimal2(s:str, t:str)-> bool:
+    if len(s) != len(t):
+        return False
+
+    count = {}
+
+    for ch in s :
+        count [ch] = count.get(ch, 0) + 1
+
+    for ch in t :
+        if ( ch not in count ) or (count[ch] == 0) :
+            return False
+        count[ch] -= 1
+
+    return True
+# from collection import counter  
+# return counter(s) == counter(t) 
+
+# TC O(n)
+# SC O(k) where k is the number of char 
+
+
+#----------------------------------------------------
+
+
 
 s ="anagram"
 t = "nagaram"
@@ -46,3 +102,4 @@ p = " car"
 print(Valid_Anagram_Brute(s,p)) 
 print(Valid_Anagram_Better(s,t)) 
 
+print(isAnagram_optimal2(s,t))
