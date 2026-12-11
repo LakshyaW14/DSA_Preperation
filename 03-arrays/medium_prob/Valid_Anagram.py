@@ -25,10 +25,24 @@ def Valid_Anagram_Brute(s:str, t :str) -> bool:
 
     return True
 
+# Tc O(N^2) nested loops search through t for every char in s  
+# SC O(n) needed to store a mutable copy of t or a visted array 
 
+#--------------------------------------------------------------------
+
+# Better Approach ( Sorting)
+
+def Valid_Anagram_Better(s:str, t:str) -> bool:
+    # Edge Case 
+    if len(s) != len(t):
+        return False
+
+    return sorted(s) == sorted(t)
 
 
 s ="anagram"
 t = "nagaram"
 p = " car"
 print(Valid_Anagram_Brute(s,p)) 
+print(Valid_Anagram_Better(s,t)) 
+
