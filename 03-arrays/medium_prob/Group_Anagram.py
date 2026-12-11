@@ -58,10 +58,35 @@ def Group_Anagram_better(string: list[str])-> list[list[str]]:
 # TC O(n.klogk) sort n strings, and sorting each str of len k takes klogk
 # SC O(n.k) storing all strings  and their sorted keys  
 
+#----------------------------------------------------------------------
 
+# optimal sol - using char tuple as hashmap key 
+
+# key = tuple of 26 counts and val = original strings 
+
+def Group_anagram_optimal(string:list[str]):
+
+    anagram_map = defaultdict(list)
+
+    for s in string:
+        count = [0] * 26
+        for ch in s:
+            count[ ord(ch) - ord('a')] += 1
+
+        # Convert list to tuple hashkey
+        anagram_map[tuple(count)].append(s)
+
+    return list(anagram_map.values())
+
+# Tc O(n.k) iterating over n strings of length k without sorting 
+# Sc O(n.k) storing all keys and their 26 int key in hashmap 
+
+
+#------------------------------------------------------------------
 
 
 string = ["eat", "tea", "tan", "ate", "nat", "bat"]
 
 # print(Group_Anagram_Brute(string))
 print(Group_Anagram_better(string))
+print(Group_anagram_optimal(string))
