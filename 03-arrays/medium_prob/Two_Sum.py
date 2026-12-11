@@ -1,6 +1,6 @@
 # Two Sum : Check if a pair with given sum exists in Array
 
-# Brute Forch Approach( Two pointer )
+# Brute Forch Approach
 
 def Two_sum (arr, target):
     n =len(arr)
@@ -32,6 +32,7 @@ def Two_sum (arr, target):
 def Two_sum_Hashmap(arr, target):
 
     # Dict to store the element -> index
+    # Frequency of occuring elements 
     mp = {}
 
     # Iterate over all elements
@@ -57,6 +58,7 @@ def Two_sum_Hashmap(arr, target):
 #----------------------------------------------
 
 # Optimal Approach
+"""Sorting and Two pointers"""
 
 def Two_Sum_Optimal(arr,target):
     
