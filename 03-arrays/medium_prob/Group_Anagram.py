@@ -4,6 +4,8 @@
 # just theoritical - it gives TLE for input constraint n > 10^4
 
 from collections import Counter 
+from collections import defaultdict
+
 
 def Group_Anagram_Brute(s: list[str]) -> list[list[str]]:
     n = len(s)
@@ -35,8 +37,31 @@ def Group_Anagram_Brute(s: list[str]) -> list[list[str]]:
 # SC O(n.k) to store grouped output and visited arr 
 
 #-------------------------------------------------------------------------
+# better sol - ( sorting Each string as hashmap key )
+
+# key = sorted string and value = original string
+
+# Two strings are anangram if and only if their sorted versions are identical 
+
+def Group_Anagram_better(string: list[str])-> list[list[str]]:
+    n = len(string)
+    anagram_map = defaultdict(list)
+
+    for s in string:
+        sorted_key = "".join(sorted(s))
+
+        anagram_map[sorted_key].append(s)
+
+    return list(anagram_map.values())
+
+
+# TC O(n.klogk) sort n strings, and sorting each str of len k takes klogk
+# SC O(n.k) storing all strings  and their sorted keys  
+
+
 
 
 string = ["eat", "tea", "tan", "ate", "nat", "bat"]
 
-print(Group_Anagram_Brute(string))
+# print(Group_Anagram_Brute(string))
+print(Group_Anagram_better(string))
