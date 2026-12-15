@@ -76,7 +76,10 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
 
     return True
 
-
+# Tc O(N^2) single pass or O(1) 
+# Sc O(3.N^2) -> O(n^2) or O(1)
+# 
+# -------------------------------------------------- 
 
 # Valid
 board1 = [
