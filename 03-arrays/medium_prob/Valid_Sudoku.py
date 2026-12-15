@@ -1,13 +1,14 @@
  # Valid Sudoku 
-# Every row has number 1-9
-# Every col has number 1 -9
-# Every 3x3 box has number 1 -9 
+# Every row must contain the digits 1-9 without repition 
+# Every col must contain the digits 1 -9 without repition 
+# Every of the nine 3x3 sub-boxes of the grid must contain the digits 1-9 without repition 
+# Empty cells are indicated by '.'
 
-# Brute Force ( Separate passes )
+# Brute Force ( three Separate passes )
 
 def isValidSudoku(board: list[list[str]]) -> bool:
 
-    # rows 
+    # check all rows 
     for r in range (9):
         seen = set()
         for c in range(9):
@@ -17,7 +18,7 @@ def isValidSudoku(board: list[list[str]]) -> bool:
                     return False
                 seen.add(val)
 
-    # Col 
+    # check all Cols 
     for c in range(9):
         seen = set()
         for r in range(9):
@@ -27,7 +28,7 @@ def isValidSudoku(board: list[list[str]]) -> bool:
                     return False
                 seen.add(val)
 
-    # For box 
+    #  heck all boxes  
     # loop through starting indexes 
     for box_r in range(0, 9, 3):
         for box_c in range ( 0, 9, 3):
@@ -43,8 +44,8 @@ def isValidSudoku(board: list[list[str]]) -> bool:
     return True
 
 
-# Tc O(3. N^2) -> (n^2) or (1) for fixed 9x9 box 
-# SC O(n) or O(1) only one set of 9 is active at a time 
+# Tc O(3. N^2) -> (n^2) or (1) for fixed 9x9 
+# SC O(n) or O(1) only one set of up to 9 element is active at a time 
 
 #--------------------------------------------
 # Better Approach 
@@ -76,11 +77,41 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
 
     return True
 
-# Tc O(N^2) single pass or O(1) 
-# Sc O(3.N^2) -> O(n^2) or O(1)
+# Tc O(N^2) single pass or O(1)for 9x9
+# Sc O(3.N^2) -> O(n^2) or O(1) stores up to 27 sets of 9 
 # 
 # -------------------------------------------------- 
 
+# Optimal approach ( single pass with bitmasking )
+
+def isValidSudoku_Optimal(boards: list[list[str]]) -> bool:
+    rows = [0] * 9
+    cols = [0] * 9
+    boxes = [0] * 9
+
+    for r in range(9):
+        for c in range (9):
+            val = boards[r][c]
+            if val == '.':
+                continue
+
+            bit = 1 << (int(val) -1)
+            box_idx = (r//3) * 3 + ( c//3)
+
+            if ( rows[r] & bit) or ( cols[c] & bit ) or ( boxes[box_idx] & bit ):
+                return False
+
+            rows[r] |= bit
+            cols[c] |= bit
+            boxes[box_idx] |= bit
+
+    return True
+
+# TC O(N^2) or (O(1) for fixed 9x9) Single pass using O(1)cpu bitwise operator( no hashing overhead )
+# SC O(3.N) -> O(N) ( or O(1)) - uses just 27 integers instead of 27 hash set objects
+# 
+# --------------------------------------------
+ 
 # Valid
 board1 = [
     ["5", "3", ".", ".", "7", ".", ".", ".", "."],
