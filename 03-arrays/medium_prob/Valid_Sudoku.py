@@ -60,7 +60,8 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
     cols = [set() for _ in range(9)]
     boxes = [set() for _ in range(9)]
     
-
+# Imagine the 9x9 into a large 3x3 grid 
+ 
     for r in range(9):
         for c in  range(9):
             val = board[r][c]
@@ -70,6 +71,11 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
 
             # Box indexes
             box_idx = ( r//3) * 3 + ( c//3) # Box index keys 
+
+            # For cell [7,]
+            # r//3 = 4//3 = 1 ( middle row of the grid )
+            # c//3 = 3//3 = 1 ( first col of the grid )
+            # ( 1*3) + 1 = 4 ( cell [4,3] belongs to box 4  )
 
             if ( val in rows[r]) or ( val in cols[c]) or ( val in boxes[box_idx]):
                 return False
@@ -85,7 +91,24 @@ def isValidSudoku(board: list[list[str]])-> bool:
     rows = defaultdict(set)
     cols = defaultdict(set)
     boxes = defaultdict(set)
-    pass
+
+    for r in range(9):
+        for c in range (9):
+            val = board[r][c]
+            if val == ".":
+                continue 
+
+    # can directly use tuple for key 
+            box_idx = ( r//3, c//3)
+
+            if ( val in rows[r] ) or ( val in cols[c]) or ( val in boxes[box_idx]):
+                return False
+
+            rows[r].add(val)
+            cols[c].add(val)
+            boxes[box_idx].add(val)
+    
+    return True
 
     # lightly slower (dictionary hash lookup)
 
@@ -100,7 +123,7 @@ def isValidSudoku(board: list[list[str]])-> bool:
 # Optimal approach ( single pass with bitmasking )
 
 def isValidSudoku_Optimal(boards: list[list[str]]) -> bool:
-    rows = [0] * 9
+    rows = [0] * 9  # [000000000] for digit 1 and 3 it becomes [0000000101]
     cols = [0] * 9
     boxes = [0] * 9
 
@@ -110,11 +133,20 @@ def isValidSudoku_Optimal(boards: list[list[str]]) -> bool:
             if val == '.':
                 continue
 
+                # Turn Digit into bit  ( bit = 1 << (val -1) left shifting the val in corresponding digit position 
             bit = 1 << (int(val) -1)
+
             box_idx = (r//3) * 3 + ( c//3)
+
+            # duplicate checking  ( bitwise and )
+            # new digit ( 000000101 & 000010000 ) -> 000000000 false = not duplicate 
+            # duplicate digit ( 000000101 & 000000100 ) -> 000000100 True = duplicate 
 
             if ( rows[r] & bit) or ( cols[c] & bit ) or ( boxes[box_idx] & bit ):
                 return False
+
+            # Add with bit wise or 
+            #new digit ( 000000101 | 000010000 ) -> 000010101  
 
             rows[r] |= bit
             cols[c] |= bit
