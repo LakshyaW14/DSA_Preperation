@@ -3,7 +3,7 @@
 # Every col must contain the digits 1 -9 without repition 
 # Every of the nine 3x3 sub-boxes of the grid must contain the digits 1-9 without repition 
 # Empty cells are indicated by '.'
-
+from collections import defaultdict
 # Brute Force ( three Separate passes )
 
 def isValidSudoku(board: list[list[str]]) -> bool:
@@ -54,9 +54,12 @@ def isValidSudoku(board: list[list[str]]) -> bool:
 def isValidSudoku_Better(board: list[list[str]]) -> bool:
 
     # hash set 
-    rows = [set() for _ in range(9)]
+# Lookup Speed	Slightly faster (direct array index access)
+
+    rows = [set() for _ in range(9)]        #[set(), set(), set(), set(), set(), set(), set(), set(), set()]
     cols = [set() for _ in range(9)]
     boxes = [set() for _ in range(9)]
+    
 
     for r in range(9):
         for c in  range(9):
@@ -66,7 +69,7 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
                 continue 
 
             # Box indexes
-            box_idx = ( r//3) * 3 + ( c//3)
+            box_idx = ( r//3) * 3 + ( c//3) # Box index keys 
 
             if ( val in rows[r]) or ( val in cols[c]) or ( val in boxes[box_idx]):
                 return False
@@ -74,12 +77,24 @@ def isValidSudoku_Better(board: list[list[str]]) -> bool:
             rows[r].add(val)
             cols[c].add(val)
             boxes[box_idx].add(val)
-
     return True
+
+
+# defaultdict method 
+def isValidSudoku(board: list[list[str]])-> bool:
+    rows = defaultdict(set)
+    cols = defaultdict(set)
+    boxes = defaultdict(set)
+    pass
+
+    # lightly slower (dictionary hash lookup)
+
+#(In practice, both have the exact same O(1) / O(N²) time and space complexity)
 
 # Tc O(N^2) single pass or O(1)for 9x9
 # Sc O(3.N^2) -> O(n^2) or O(1) stores up to 27 sets of 9 
-# 
+# total items stored = ( nxn) + (nxn) + (nxn) -> 3.N^2 -> n^2
+                        # rows   col     boxes  
 # -------------------------------------------------- 
 
 # Optimal approach ( single pass with bitmasking )
