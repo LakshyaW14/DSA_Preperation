@@ -69,7 +69,7 @@ def Kadane_Algo_Optimal (nums):
             maxi = s
         
         # Reset sum to 0 if it becomes negative
-        if s  < maxi :
+        if s  < 0 :
             s = 0
     # return the maximum subarray sum found
     return maxi 
@@ -111,7 +111,8 @@ def Kadane_second(nums):
 #--------------------------------------------------
 
 nums = [-2,1, -3, -4, -1, -2, 1, 5, 4]
-print(Kadane_Algo(nums))
-print(Kadane_Algo_Better(nums))
-print(Kadane_Algo_Optimal(nums))
-print(Kadane_second(nums))
+nums2 = [2, 3, 5, -2, 7, -4]
+# print(Kadane_Algo(nums))
+# print(Kadane_Algo_Better(nums))
+print(Kadane_Algo_Optimal(nums2))
+# print(Kadane_second(nums))
