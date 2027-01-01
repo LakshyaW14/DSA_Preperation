@@ -1,22 +1,22 @@
-
-def Stock (nums):
-    profit = 0
-    mini = float('inf')
-    for i in range (len(nums)): # Selling days 
-
-        cost = nums[i] - mini
-
-        if nums[i] < mini:
-            mini = nums[i]
-
-        else:
-            profit = max(cost, profit)
+def nextPermutation(self, nums: list[int]) -> None:
+    n = len(nums)
+    
+    # 1. Find the first decreasing element from the right (the pivot)
+    i = n - 2
+    while i >= 0 and nums[i] >= nums[i + 1]:
+        i -= 1
         
-    return profit
-
-
-
-
-num= [7,9, 1, 5, 4,10,13]
-nums=[7,1,5,3,6,4]
-print(Stock(nums) )
+    # 2. If a pivot exists, find the smallest element on its right that is larger than nums[i]
+    if i >= 0:
+        j = n - 1
+        while nums[j] <= nums[i]:
+            j -= 1
+        # Swap them
+        nums[i], nums[j] = nums[j], nums[i]
+        
+    # 3. Reverse the subarray to the right of the pivot
+    left, right = i + 1, n - 1
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
