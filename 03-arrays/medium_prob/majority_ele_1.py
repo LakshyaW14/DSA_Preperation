@@ -82,7 +82,8 @@ class Solution :
         count = 0
 
         #Element pointer 
-        ele = 0
+        # None- handles positive and negatives values 
+        ele = None
 
         # Applying the Algo
         for num in nums:
@@ -102,7 +103,7 @@ class Solution :
         if count_1 > ( n // 2):
             return ele
         
-        return -1
+        return None
 
 
 # Time Complexity: O(N), where N is the size of the input array. This is because we are iterating through the array once to find the potential majority element and then again to verify it.
@@ -111,7 +112,8 @@ class Solution :
 
 #------------------------------------------------------------
 
-nums =[7, 0, 0, 1, 7, 7, 2, 7, 7]  
+nums =[7, 0, 0, 1, 7, 7, 2, 7,0,0,0,0 ,7]  
+nums2 =[7, 0, 0, 1, 7, 0,0,0,0,0]  
 obj = Solution()
-print(obj.Majority_Optimal(nums))
+print(obj.Majority_Optimal(nums2))
 
