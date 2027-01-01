@@ -80,9 +80,12 @@ def Max_Prod_Subarr_Optimal ( arr):
 nums = [ 2, 3, -3, 4, 5 ]
 nums2 = [ 1, 4, 5, 0, 2, 5, 0] # with zero 
 nums3 = [-3, 2, -3 , -3 ,1]    # Odd number of negatives values
-print (Max_Prod_Subarr_Brute(nums))
-print (Max_Prod_Subarr_Better(nums))
-print (Max_Prod_Subarr_Optimal (nums))
-
+# print (Max_Prod_Subarr_Brute(nums))
+# print (Max_Prod_Subarr_Better(nums))
+# print (Max_Prod_Subarr_Optimal (nums))
+num4 =[4, 5, 3, 7, 1, 2]
+nums5 = [-5, 0, -2]
 print (Max_Prod_Subarr_Optimal (nums2))
 print (Max_Prod_Subarr_Optimal (nums3))
+print(Max_Prod_Subarr_Optimal(num4))
+print(Max_Prod_Subarr_Optimal(nums5))
